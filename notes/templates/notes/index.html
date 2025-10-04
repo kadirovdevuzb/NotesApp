@@ -1,0 +1,25 @@
+{% extends 'notes/base.html' %}
+{% block content %}
+<h2 class="mb-3">My Notes</h2>
+<div class="row">
+  {% for note in notes %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ note.title }}</h5>
+        <p class="card-text">{{ note.body|truncatewords:20 }}</p>
+      </div>
+      <div class="card-footer d-flex justify-content-between">
+        <small class="text-muted">{{ note.updated_at|date:"M d, Y H:i" }}</small>
+        <div>
+          <a href="{% url 'edit_note' note.pk %}" class="btn btn-sm btn-primary">Edit</a>
+          <a href="{% url 'delete_note' note.pk %}" class="btn btn-sm btn-danger">Delete</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No notes yet. Click + Add to create one.</p>
+  {% endfor %}
+</div>
+{% endblock %}

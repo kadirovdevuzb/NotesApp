@@ -1,0 +1,23 @@
+{% extends 'notes/base.html' %}
+{% block content %}
+<h2 class="mb-3">{% if is_edit %}Edit{% else %}Add{% endif %} Note</h2>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="mb-3">
+    {{ form.title.label_tag }}
+    {{ form.title }}
+    {{ form.title.errors }}
+  </div>
+  <div class="mb-3">
+    {{ form.body.label_tag }}
+    {{ form.body }}
+    {{ form.body.errors }}
+  </div>
+
+  <button type="submit" class="btn btn-success">{% if is_edit %}Save{% else %}Create{% endif %}</button>
+  <a href="{% url 'note_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
+
